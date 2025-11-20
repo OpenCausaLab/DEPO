@@ -1,80 +1,88 @@
-# Academic Project Page Template
+# DEPO
 
-> **Update (September 2025)**: This template has been modernized with better design, SEO, and mobile support. For the original version, see the [original-version branch](https://github.com/eliahuhorwitz/Academic-project-page-template/tree/original-version).
+This is the official data and code of the paper: [DEPO: Dual-Efficiency Preference Optimization for LLM Agents](https://arxiv.org/abs/2511.15392)
 
-A clean, responsive template for academic project pages.
-
-
-Example project pages built using this template are:
-- https://horwitz.ai/probex
-- https://vision.huji.ac.il/probegen
-- https://horwitz.ai/mother
-- https://horwitz.ai/spectral_detuning
-- https://vision.huji.ac.il/ladeda
-- https://vision.huji.ac.il/dsire
-- https://horwitz.ai/podd
-- https://dreamix-video-editing.github.io
-- https://horwitz.ai/conffusion
-- https://horwitz.ai/3d_ads/
-- https://vision.huji.ac.il/ssrl_ad
-- https://vision.huji.ac.il/deepsim
+**Project Page:** [Link](https://opencausalab.github.io/DEPO)
 
 
+## 1) Configure Paths
 
-## Start using the template
-To start using the template click on `Use this Template`.
+Before training, update **both** of the following:
 
-The template uses html for controlling the content and css for controlling the style. 
-To edit the websites contents edit the `index.html` file. It contains different HTML "building blocks", use whichever ones you need and comment out the rest.  
+* **Dataset registry**
 
-**IMPORTANT!** Make sure to replace the `favicon.ico` under `static/images/` with one of your own, otherwise your favicon is going to be a dreambooth image of me.
+  ```
+  DEPO/data/dataset_info.json
+  ```
 
-## What's New
+  Point each dataset entry to your local files.
 
-- Modern, clean design with better mobile support
-- Improved SEO with proper meta tags and structured data
-- Performance improvements (lazy loading, optimized assets)
-- More Works dropdown
-- Copy button for BibTeX citations
-- Better accessibility
+* **Experiment configs**
 
-## Components
+  ```
+  DEPO/efficient_agent/*.yaml
+  ```
 
-- Teaser video
-- Image carousel
-- YouTube video embedding
-- Video carousel
-- PDF poster viewer
-- BibTeX citation
+  Edit any fields that contain file paths (output dirs, model checkpoints, etc.).
 
-## Customization
 
-The HTML file has TODO comments showing what to replace:
+## 2) Install LLaMA-Factory Environment
 
-- Paper title, authors, institution, conference
-- Links (arXiv, GitHub, etc.)
-- Abstract and descriptions  
-- Videos, images, and PDFs
-- Related works in the dropdown
-- Meta tags for SEO and social sharing
+Create and activate a Python environment that satisfies [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory). 
 
-### Meta Tags
-The template includes meta tags for better search engine visibility and social media sharing. These appear in the `<head>` section and help with:
-- Google Scholar indexing
-- Social media previews (Twitter, Facebook, LinkedIn)
-- Search engine optimization
+## 3) Train
 
-Create a 1200x630px social preview image at `static/images/social_preview.png`.
+Kick off training with the provided script:
 
-## Tips
+```bash
+bash train_depo.sh
+```
 
-- Compress images with [TinyPNG](https://tinypng.com)
-- Use YouTube for large videos (>10MB)  
-- Replace the favicon in `static/images/`
-- Works with GitHub Pages
+Common things to customize:
 
-## Acknowledgments
-Parts of this project page were adopted from the [Nerfies](https://nerfies.github.io/) page.
+* Which YAML config to load (inside `train_depo.sh`)
+* Output directory, logging/ckpt intervals
+* LoRA settings, batch size, learning rate
+* Which datasets (as defined in `dataset_info.json`) to use
 
-## Website License
-<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+## 4) Evaluation
+For model evaluation, we use the testing data from `data/test`.
+All evaluations are conducted within the [AgentGym](https://github.com/WooooDyy/AgentGym) framework, which provides the necessary environment server.
+
+
+## Repo Layout
+
+```
+DEPO/
+├─ data/
+│  ├─ dataset_info.json         # dataset path registry
+│  ├─ kto_data                  # training data
+│  └─ test                      # testing data
+├─ efficient_agent/
+│  ├─ *.yaml                    # experiment configs
+├─ src/
+│  └─ llamafactory/
+│     └─ train/
+│        └─ kto/
+├─ train_depo.sh                # entry script to start training
+├─ requirements.txt             # env deps (example)
+└─ ...... 
+```
+
+That’s it—edit paths, install env, run the script. Happy training! 🚀
+
+## 🖇️ Citation
+
+🤝 Feel free to cite our paper if you find this repository benefits your work.
+
+```bibtex
+@misc{chen2025depodualefficiencypreferenceoptimization,
+      title={DEPO: Dual-Efficiency Preference Optimization for LLM Agents}, 
+      author={Sirui Chen and Mengshi Zhao and Lei Xu and Yuying Zhao and Beier Zhu and Hanwang Zhang and Shengjie Zhao and Chaochao Lu},
+      year={2025},
+      eprint={2511.15392},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2511.15392}, 
+}
+```

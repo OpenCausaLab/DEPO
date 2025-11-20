@@ -1,0 +1,36 @@
+{  
+  "babyai_efficiency": {
+    "file_name": "/local/path/to/DEPO/data/kto_data/babyai_kto.json",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "messages",
+      "kto_tag": "label",
+      "steps": "steps",
+      "avg_tokens_per_step": "avg_tokens_per_step",
+      "total_tokens": "total_tokens"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant"
+    }
+  },  
+  "webshop_efficiency": {
+    "file_name": "/local/path/to/DEPO/data/kto_data/webshop_kto.json",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "messages",
+      "kto_tag": "label",
+      "steps": "steps",
+      "avg_tokens_per_step": "avg_tokens_per_step",
+      "total_tokens": "total_tokens"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant"
+    }
+  } 
+}

@@ -16,7 +16,7 @@
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --gradient-accent: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-accent: linear-gradient(135deg, #93cafb 0%, #0160b3 100%);
   --gradient-subtle: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
   --border-radius: 12px;
   --border-radius-lg: 16px;
@@ -329,6 +329,22 @@ body {
   background: var(--gradient-accent);
   border-radius: 2px;
 }
+
+/* 让 Abstract 标题下的分割线左对齐 */
+.abstract-title::after {
+  /* 通杀几种常见的“居中”写法 */
+  margin-left: 0 !important;          /* 覆盖 margin: 0 auto; */
+  margin-right: 0 !important;
+  left: 0 !important;                  /* 覆盖 left: 50%; */
+  transform: none !important;          /* 覆盖 translateX(-50%) */
+}
+
+.accent-word { color:#3b83f6c2; font-weight:600; font-family:'Inter', ui-sans-serif; }
+/* 深色模式可选 */
+@media (prefers-color-scheme: dark) {
+  .accent-word { color:#3b82f6; }
+}
+
 
 /* Content Improvements */
 .content.has-text-justified {
@@ -749,5 +765,158 @@ a:focus {
   }
 }
 
+/* --- Soft modern background for the top hero --- */
+.paper-hero {
+  /* Fallback（不支持新语法时也有柔和底色） */
+  background: linear-gradient(180deg, #f0f9ff, #fff7ed);
 
+  /* 现代配色：淡色底 + 两个轻量色斑（indigo/emerald） */
+  --bg1: 255 246 235;   /* peach-50 */
+  --bg2: 240 249 255;   /* sky-50  */
+  --tint1: 99 102 241;  /* indigo-500  */
+  --tint2: 16 185 129;  /* emerald-500 */
 
+  background:
+    radial-gradient(1100px 600px at 10% -10%, rgba(var(--tint1) / .10), transparent 60%),
+    radial-gradient(1000px 500px at 90% 0%,  rgba(var(--tint2) / .10), transparent 55%),
+    linear-gradient(180deg, rgba(var(--bg2) / 1) 0%, rgba(var(--bg1) / 1) 100%);
+
+  position: relative;
+  overflow: hidden;
+}
+
+.paper-hero::before {
+  content: "";
+  position: absolute;
+  inset: -10% -10% auto -10%;
+  height: 200px;
+  filter: blur(40px);
+  background:
+    radial-gradient(400px 120px at 40% -20%, rgba(var(--tint1) / .18), transparent 60%),
+    radial-gradient(300px 100px at 70% 0%,   rgba(var(--tint2) / .16), transparent 60%);
+  pointer-events: none;
+}
+
+.paper-hero .publication-title {
+  color: #0f172a;           /* 提升对比度 */
+  letter-spacing: -0.01em;  /* 轻微紧字更现代 */
+}
+
+.paper-hero .publication-authors,
+.paper-hero .eql-cntrb {
+  color: #334155;           /* 柔和的深灰蓝文本 */
+}
+
+/* 深色模式下的协调版本 */
+@media (prefers-color-scheme: dark) {
+  .paper-hero {
+    --bg1: 15 23 42;    /* slate-900 */
+    --bg2: 2 6 23;      /* slate-950 */
+    --tint1: 129 140 248; /* indigo-400 */
+    --tint2: 52 211 153;  /* emerald-400 */
+    color: #e5e7eb;
+
+    background:
+      radial-gradient(1100px 600px at 10% -10%, rgba(var(--tint1) / .15), transparent 60%),
+      radial-gradient(1000px 500px at 90% 0%,  rgba(var(--tint2) / .12), transparent 55%),
+      linear-gradient(180deg, rgba(var(--bg2) / 1) 0%, rgba(var(--bg1) / 1) 100%);
+  }
+
+  .paper-hero .publication-title { color: #f8fafc; }
+  .paper-hero .publication-authors,
+  .paper-hero .eql-cntrb { color: #cbd5e1; }
+}
+
+/* 竖图：更大 + 不裁剪 + 阴影更宽更柔和 */
+.portrait-img {
+  width: 100%;
+  height: auto;                 
+  /* 不再裁掉原图内容： */
+  object-fit: cover;           /* 若仍想“铺满”可换回 cover */
+  object-position: center top;   /* 想优先显示上半部，可保留；居中用 center center */
+
+  /* 更宽更柔和的阴影（加了扩散半径 12px） */
+  box-shadow: 0 24px 72px 12px rgba(0, 0, 0, .12);
+}
+
+/* 桌面端放大：提高高度上限（移动端仍不限制） */
+@media (min-width: 1024px) {
+  .portrait-img { max-height: 720px; }   /* 想更大可改 800px */
+}
+@media (min-width: 1280px) {
+  .portrait-img { max-height: 820px; }
+}
+
+/* 防止阴影被父级裁剪（有些主题/组件会设 overflow:hidden） */
+figure.image,
+.columns .column {
+  overflow: visible;
+}
+
+/* 小屏不限制高度，避免被压扁 */
+@media (max-width: 768px) {
+  .portrait-img { max-height: none; }
+}
+
+/* 单列结果图块：不裁剪、无圆角、阴影更宽且不被裁 */
+.result-block {
+  margin: 1.25rem 0 2rem;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 16px 48px 12px rgba(0,0,0,.10);
+  overflow: visible;
+}
+.result-block img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;   /* 不裁掉图表内容 */
+  border-radius: 0;      /* 明确不要圆角 */
+}
+
+/* 说明文字 */
+.result-caption {
+  margin-top: .5rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #475569;        /* 柔和一点 */
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .result-block {
+    background: #0b1220;
+    border-color: rgba(255,255,255,.08);
+    box-shadow: 0 16px 48px 12px rgba(0,0,0,.40);
+  }
+  .result-caption { color: #cbd5e1; }
+}
+
+/* 缩小版：限制内容最大宽度并水平居中 */
+.result-sm {
+  /* 视口变窄时用百分比，宽时封顶为 680px；数值可按需再调小/大 */
+  width: min(500px, 85%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 图下说明卡片：浅色底 + 左侧强调条 */
+.result-callout {
+  margin: 0.75rem 0 2rem;
+  padding: 1.1rem 1.25rem;
+  background: #eef6ff;                 /* 柔和浅蓝底 */
+  border-left: 6px solid #3b82f6;      /* 强调色条 */
+  border-radius: 8px;                   /* 不要圆角就改成 0 */
+  color: #334155;                       /* 文本颜色柔和一些 */
+  line-height: 1.6;
+}
+
+/* 深色模式调和 */
+@media (prefers-color-scheme: dark) {
+  .result-callout {
+    background: #0f172a;               /* 深色柔和底 */
+    border-left-color: #60a5fa;
+    color: #cbd5e1;
+  }
+}
